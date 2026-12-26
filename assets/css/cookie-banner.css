@@ -1,0 +1,220 @@
+/*
+ * Cookie banner (assets/js/cookie-banner.js): Silktide Consent Manager's
+ * markup in the site's look, instead of its own stylesheet. Light grey, square,
+ * the page frame's thin black line and width, Manrope, and the site's text
+ * buttons (underline drawn in on hover, as "Send message").
+ */
+#stcm-wrapper {
+  /* A light grey, so the banner stands out from the white page. */
+  --cookie-bg: #f5f5f5;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  font-family: Manrope, sans-serif;
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+}
+#stcm-wrapper *,
+#stcm-wrapper *::before,
+#stcm-wrapper *::after { box-sizing: border-box; }
+#stcm-wrapper button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#stcm-wrapper p { margin: 0; font-size: 14px; line-height: 1.5; color: #333; }
+#stcm-wrapper a { color: #101010; text-decoration: underline; text-underline-offset: 2px; }
+#stcm-wrapper .stcm-logo,
+#stcm-wrapper .stcm-credit-link,
+#stcm-wrapper .stcm-toggle-on,
+#stcm-wrapper .stcm-toggle-off { display: none; }
+
+/* ------------------------------------------------ the site's text buttons */
+#stcm-wrapper .stcm-button,
+#stcm-wrapper .stcm-preferences-button {
+  position: relative;
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #101010;
+  white-space: nowrap;
+}
+#stcm-wrapper .stcm-preferences-button { font-weight: 400; color: #333; }
+#stcm-wrapper .stcm-button::after,
+#stcm-wrapper .stcm-preferences-button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (hover: hover) {
+  #stcm-wrapper .stcm-button:hover::after,
+  #stcm-wrapper .stcm-preferences-button:hover::after { width: 100%; }
+}
+#stcm-wrapper button:focus-visible { outline: none; }
+#stcm-wrapper .stcm-button:focus-visible::after,
+#stcm-wrapper .stcm-preferences-button:focus-visible::after { width: 100%; }
+
+/* -------------------------------- the banner: docked to the bottom edge */
+#stcm-banner {
+  position: fixed;
+  left: 2rem;
+  right: 2rem;
+  bottom: 0;
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 48px;
+  padding: 16px 24px;
+  background: var(--cookie-bg);
+  border: 1px solid #000;
+  border-bottom: 0;
+  pointer-events: auto;
+  animation: stcm-rise 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+#stcm-banner > .cookie-text { flex: 1 1 420px; }
+/* "See the Cookie policy and the Privacy policy" */
+#stcm-wrapper .cookie-links { margin-top: 4px; font-size: 13px; line-height: 1.45; color: #6b6b6b; }
+#stcm-wrapper .cookie-links a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+@media (hover: hover) { #stcm-wrapper .cookie-links a:hover { color: #101010; } }
+#stcm-wrapper .cookie-links a:focus-visible { outline: 2px solid #101010; outline-offset: 2px; }
+#stcm-modal .cookie-links { margin-top: 20px; }
+/* While it is up the page ends lower, clear of it (cookie-banner.js). */
+html.cookie-banner-up .page-wrapper { margin-bottom: var(--cookie-banner-h, 0px); }
+#stcm-banner .stcm-actions { display: flex; align-items: center; gap: 32px; margin-left: auto; }
+#stcm-banner .stcm-actions-row { order: -1; display: flex; }
+#stcm-banner .stcm-reject-all { order: 0; }
+#stcm-banner .stcm-accept-all { order: 1; }
+
+/* ----------------------------------------- preferences: a centred panel */
+#stcm-backdrop { position: fixed; inset: 0; display: none; pointer-events: none; }
+#stcm-wrapper:has(#stcm-modal[style*="flex"]) #stcm-backdrop {
+  background: rgba(16, 16, 16, 0.32);
+  pointer-events: auto;
+}
+#stcm-modal {
+  display: none;
+  flex-direction: column;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(640px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 32px;
+  background: var(--cookie-bg);
+  border: 1px solid #000;
+  pointer-events: auto;
+  animation: stcm-fade 0.3s ease-out both;
+}
+#stcm-modal header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 12px; }
+#stcm-modal h1 { margin: 0; font-size: 24px; font-weight: 500; line-height: 1.3; letter-spacing: -0.25px; color: #101010; }
+#stcm-modal .stcm-modal-close { display: inline-flex; padding: 10px; margin: -10px -10px -10px 0; }
+#stcm-modal .stcm-modal-close svg { width: 16px; height: 16px; fill: #101010; }
+#stcm-modal .stcm-modal-close:focus-visible { outline: 2px solid #101010; outline-offset: -2px; }
+#stcm-modal section { margin: 24px 0 0; border-top: 1px solid #000; }
+#stcm-modal fieldset { margin: 0; padding: 16px 0; border: 0; border-bottom: 1px solid rgba(0, 0, 0, 0.12); min-width: 0; }
+#stcm-modal legend { float: left; width: 100%; padding: 0; margin: 0 0 4px; font-size: 16px; font-weight: 600; color: #101010; }
+#stcm-modal .stcm-consent-row { clear: both; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+#stcm-modal footer { display: flex; justify-content: flex-end; align-items: center; gap: 32px; margin-top: 24px; }
+#stcm-modal .stcm-modal-reject-all { order: 0; }
+#stcm-modal .stcm-modal-save { order: 1; }
+
+/* switches: black and white, as the site's line work */
+#stcm-modal .stcm-toggle { position: relative; flex: 0 0 auto; width: 44px; height: 24px; cursor: pointer; }
+#stcm-modal .stcm-toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; z-index: 1; }
+#stcm-modal .stcm-toggle-track { position: absolute; inset: 0; border: 1px solid #000; border-radius: 12px; background: #fff; transition: background 0.2s; }
+#stcm-modal .stcm-toggle-thumb { position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; border-radius: 50%; background: #101010; transition: left 0.2s, background 0.2s; }
+#stcm-modal .stcm-toggle input:checked + .stcm-toggle-track { background: #101010; }
+#stcm-modal .stcm-toggle input:checked ~ .stcm-toggle-thumb { left: 24px; background: #fff; }
+#stcm-modal .stcm-toggle input:disabled { cursor: not-allowed; }
+#stcm-modal .stcm-toggle input:disabled ~ span { opacity: 0.35; }
+#stcm-modal .stcm-toggle:focus-within { outline: 2px solid #101010; outline-offset: 3px; border-radius: 14px; }
+
+/* -------- the cookie button: in the footer, under "All rights reserved" */
+.cookie-prefs-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  /* Room below it, before the page frame's bottom line. */
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  border: 1px solid #000;
+  border-radius: 50%;
+  background: #f5f5f5;
+  color: #101010;
+  font: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background 0.2s, color 0.2s;
+}
+.cookie-prefs-button svg { width: 50%; height: 50%; fill: currentColor; }
+@media (hover: hover) {
+  .cookie-prefs-button:hover { background: #101010; color: #fff; }
+}
+.cookie-prefs-button:focus-visible { outline: 2px solid #101010; outline-offset: 3px; }
+
+/* The library's floating button only where a page has no footer (404). */
+#stcm-wrapper #stcm-icon {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #000;
+  border-radius: 50%;
+  background: var(--cookie-bg);
+  pointer-events: auto;
+  cursor: pointer;
+}
+html:not(.cookie-icon-floating) #stcm-wrapper #stcm-icon { display: none !important; }
+#stcm-wrapper #stcm-icon svg { width: 50%; height: 50%; fill: #101010; }
+@media (hover: hover) {
+  #stcm-wrapper #stcm-icon:hover { background: #101010; }
+  #stcm-wrapper #stcm-icon:hover svg { fill: #fff; }
+}
+#stcm-wrapper #stcm-icon:focus-visible { outline: 2px solid #101010; outline-offset: 3px; }
+
+/* While preferences are open the page stays put (cookie-banner.js). */
+html.cookie-prefs-open,
+html.cookie-prefs-open body { overflow: hidden; }
+
+@media (max-width: 767px) {
+  #stcm-banner { left: 0; right: 0; padding: 14px 16px; border-left: 0; border-right: 0; }
+  #stcm-banner > .cookie-text { flex-basis: 100%; }
+  #stcm-banner > .cookie-text > p:first-child { font-size: 13px; line-height: 1.45; }
+  #stcm-wrapper .cookie-links { font-size: 12px; }
+  #stcm-banner .stcm-actions { width: 100%; gap: 24px; margin: 0; }
+  #stcm-banner .stcm-actions-row { margin-right: auto; }
+  #stcm-modal { padding: 24px 16px; }
+  #stcm-modal footer { justify-content: space-between; }
+}
+
+@keyframes stcm-rise { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes stcm-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  #stcm-banner,
+  #stcm-modal { animation: none; }
+  .cookie-prefs-button { transition: none; }
+}
